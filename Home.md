@@ -1,5 +1,25 @@
 # SmartPlant — Plano do Projeto
 
+[Aplicação publicada](https://smartplant-ifrj.vercel.app/) · [Guia do sistema](https://github.com/n1kk4b0y/SmartPlant/wiki/SmartPlant) · [Testes](https://github.com/n1kk4b0y/SmartPlant/wiki/Testes) · [Kanban](https://github.com/users/n1kk4b0y/projects/4) · [Código](https://github.com/n1kk4b0y/SmartPlant)
+
+O SmartPlant ajuda a equipe do IFRJ Campus Niterói a identificar quem participa de cada horta, quais atividades ainda precisam de atenção e quais regas já foram concluídas.
+
+## Situação em 16/12/2026
+
+| Área | O que a equipe pode demonstrar | Limites da versão |
+|---|---|---|
+| Contas e vínculos | Login, consulta por perfil e participação em espaços. | Cadastrar uma pessoa e autorizar uma conta são operações separadas. |
+| Espaços verdes | Painel, ficha da horta, cadastro e edição por administrador. | O coordenador gerencia participações e atividades. A criação de espaços diverge da HU03 (CT17). |
+| Agenda | Busca, filtro por espaço, aceite e conclusão por situação. | A listagem é geral. Atribuição individual e a tela pessoal “Minhas Tarefas” são evoluções. |
+| Regas | Rotina recorrente e acompanhamento por data. | A conclusão ainda permite omitir a descrição e a data efetiva da HU07 (CT29). |
+| Indicadores e evidências | Contadores do painel e registros de execução dos testes. | Fotos de campo, notificações, conquistas e relatórios avançados seguem no planejamento. |
+
+**Testes de sistema.** Na [rodada de 15/12](https://github.com/n1kk4b0y/SmartPlant/blob/main/tests/RELATORIO.md), 31 de 33 casos passaram. Os seis testes unitários passaram e são contabilizados separadamente. A equipe executou a interface localmente em 29 cenários controlados e em quatro cenários de leitura com o Supabase real.
+
+**Versões.** Na conferência de 16/12, a Vercel servia uma versão anterior às validações de nome em branco e área máxima testadas na [versão do repositório](https://github.com/n1kk4b0y/SmartPlant/commit/9ce84390308959b19f41adfef1f899ca68b8c2fd). Para repetir esses testes, use o [guia de execução](https://github.com/n1kk4b0y/SmartPlant/blob/main/tests/README.md) com a pasta `smart_plant`.
+
+As seções de releases e sprints registram o planejamento da disciplina. A tabela acima indica o que se pode demonstrar nesta revisão.
+
 ## 1. Identificação do Projeto
 
 **Nome:** SmartPlant — Sistema Web para Gestão dos Espaços Verdes do IFRJ Campus Niterói
@@ -24,7 +44,7 @@ O SmartPlant pretende solucionar as dificuldades de organização e acompanhamen
 
 A solução permitirá que coordenadores gerenciem os espaços verdes e seus participantes, enquanto os colaboradores poderão consultar suas tarefas, confirmar atribuições e registrar atividades concluídas.
 
-O sistema será desenvolvido considerando os seguintes módulos:
+O planejamento considera os seguintes módulos.
 
 - **M1 — Contas, vínculos e permissões:** cadastro e autenticação de usuários e gerenciamento de permissões.
 - **M2 — Espaços verdes e participantes:** cadastro de hortas e jardins e gerenciamento dos participantes vinculados.
@@ -63,7 +83,7 @@ A Release 1 terá duração de duas semanas e deverá entregar a primeira versã
 
 **Objetivo:** implementar a estrutura fundamental do sistema e disponibilizar o fluxo principal de gerenciamento dos espaços verdes e das atividades.
 
-**Requisitos contemplados:**
+**Requisitos previstos**
 
 | Requisito | Descrição |
 |---|---|
@@ -73,8 +93,9 @@ A Release 1 terá duração de duas semanas e deverá entregar a primeira versã
 | RF04 | Cadastro inicial de atividades e programação simplificada de regas |
 | RF05 | Disponibilização da tela Minhas Tarefas |
 | RF06 | Registro da conclusão de tarefas |
+| RF07 | Registro de ciência ou aceite de tarefa |
 
-**Tarefas previstas:**
+**Tarefas previstas**
 
 1. Preparar e organizar a estrutura inicial do projeto.
 2. Implementar o cadastro e a autenticação de usuários.
@@ -87,11 +108,11 @@ A Release 1 terá duração de duas semanas e deverá entregar a primeira versã
 9. Implementar o aceite e a conclusão das atividades.
 10. Realizar testes de integração do fluxo principal.
 
-**Entrega esperada:**
+**Entrega esperada**
 
 Primeira versão funcional do SmartPlant, permitindo cadastrar usuários, organizar espaços verdes, vincular participantes, atribuir atividades e registrar sua conclusão.
 
-**Critério de conclusão da release:**
+**Critério de conclusão da release**
 
 O fluxo principal deverá funcionar de ponta a ponta, respeitando as permissões de acesso e mantendo os registros das atividades realizadas.
 
@@ -108,9 +129,10 @@ A Release 2 será dividida em duas sprints, com o objetivo de ampliar os recurso
 **Requisitos contemplados:**
 
 - RF04 — Evolução da programação de atividades e regas.
-- RF07 — Edição e cancelamento de atividades e rotinas de rega.
+- RF07 — Registro de ciência ou aceite da tarefa, conforme a matriz de requisitos.
+- A edição e o cancelamento de atividades e rotinas complementam a agenda.
 
-**Tarefas previstas:**
+**Tarefas previstas**
 
 1. Aprimorar a programação de regas recorrentes.
 2. Implementar o controle individual das ocorrências de rega.
@@ -119,7 +141,7 @@ A Release 2 será dividida em duas sprints, com o objetivo de ampliar os recurso
 5. Preservar o histórico de atividades e ocorrências.
 6. Testar as alterações na agenda e no controle de regas.
 
-**Entrega esperada:**
+**Entrega esperada**
 
 Agenda aprimorada, com controle individual das ocorrências de rega, possibilidade de edição e cancelamento e preservação do histórico.
 
@@ -132,7 +154,7 @@ Agenda aprimorada, com controle individual das ocorrências de rega, possibilida
 - M5 — Comunicação e lembretes.
 - M6 — Monitoramento, histórico e indicadores.
 
-**Tarefas previstas:**
+**Tarefas previstas**
 
 1. Implementar avisos internos sobre novas atribuições.
 2. Implementar comunicados direcionados aos participantes de um espaço.
@@ -142,7 +164,7 @@ Agenda aprimorada, com controle individual das ocorrências de rega, possibilida
 6. Apresentar informações básicas sobre regas previstas e realizadas.
 7. Realizar testes das funcionalidades de comunicação e monitoramento.
 
-**Entrega esperada:**
+**Entrega esperada**
 
 Versão ampliada do sistema, oferecendo comunicação interna, consulta ao histórico e indicadores básicos para acompanhamento dos espaços verdes.
 
@@ -156,7 +178,7 @@ Versão ampliada do sistema, oferecendo comunicação interna, consulta ao hist�
 
 **Objetivo:** consolidar as funcionalidades desenvolvidas nas releases anteriores, corrigindo defeitos e tratando possíveis dívidas técnicas.
 
-**Tarefas previstas:**
+**Tarefas previstas**
 
 1. Revisar os requisitos implementados e verificar sua rastreabilidade.
 2. Corrigir defeitos identificados durante os testes.
@@ -168,11 +190,11 @@ Versão ampliada do sistema, oferecendo comunicação interna, consulta ao hist�
 8. Revisar e atualizar a documentação técnica.
 9. Realizar testes finais de aceitação do MVP.
 
-**Entrega esperada:**
+**Entrega esperada**
 
 Versão consolidada do SmartPlant, com os requisitos previstos para o MVP implementados, testados e documentados.
 
-**Critério de conclusão da release:**
+**Critério de conclusão da release**
 
 As funcionalidades essenciais deverão estar operacionais, os defeitos críticos deverão estar corrigidos e a documentação deverá estar atualizada.
 
@@ -200,16 +222,15 @@ A implementação de fotografias nas tarefas será mantida como funcionalidade o
 
 ## 5. Documentação e Artefatos do Projeto
 
-Os seguintes documentos e recursos deverão permanecer vinculados ao planejamento:
-
-| Artefato | Link |
+| Assunto | Material |
 |---|---|
-| Repositório do projeto | https://github.com/n1kk4b0y/SmartPlant |
-| Documentação técnica | [Inserir link do documento] |
-| Especificação dos requisitos | [Inserir link da especificação] |
-| Decisões arquiteturais | [Inserir link das decisões arquiteturais] |
-| Matriz de rastreabilidade | [Inserir link da matriz] |
-| Quadro Kanban | [Inserir link do GitHub Projects] |
+| Uso e acesso | [Sistema publicado](https://smartplant-ifrj.vercel.app/) e [guia dos perfis e fluxos](https://github.com/n1kk4b0y/SmartPlant/wiki/SmartPlant) |
+| Requisitos | [Histórias de usuário](https://github.com/n1kk4b0y/SmartPlant/blob/main/docs/Hist%C3%B3rias%20de%20Usu%C3%A1rio), [casos de uso](https://github.com/n1kk4b0y/SmartPlant/blob/main/docs/Casos%20de%20Uso) e [rastreabilidade](https://github.com/n1kk4b0y/SmartPlant/blob/main/docs/Rastreabilidade) |
+| Documentação técnica | [Engenharia de Software](https://github.com/n1kk4b0y/SmartPlant/blob/main/docs/Documentacao_Tecnica_Projeto_Gestao_espaco_verde.docx) e [Banco de Dados II](https://github.com/n1kk4b0y/SmartPlant/blob/main/docs/Documentacao_Tecnica_Projeto_Integrador_BDII_Espa%C3%A7o_Verde.docx) |
+| Arquitetura e dados | [Arquitetura do MVP](https://github.com/n1kk4b0y/SmartPlant/wiki/SmartPlant#arquitetura-e-modelo-de-dados), [modelos](https://github.com/n1kk4b0y/SmartPlant/tree/main/modelos) e [scripts de banco](https://github.com/n1kk4b0y/SmartPlant/tree/main/database) |
+| Aplicação | [Código React](https://github.com/n1kk4b0y/SmartPlant/tree/main/smart_plant) e [execução local](https://github.com/n1kk4b0y/SmartPlant/blob/main/smart_plant/README.md) |
+| Qualidade | [Wiki Testes](https://github.com/n1kk4b0y/SmartPlant/wiki/Testes), [casos de teste](https://github.com/n1kk4b0y/SmartPlant/blob/main/tests/CASOS.md), [matriz de testes](https://github.com/n1kk4b0y/SmartPlant/blob/main/tests/MATRIZ.md) e [relatório](https://github.com/n1kk4b0y/SmartPlant/blob/main/tests/RELATORIO.md) |
+| Acompanhamento | [Quadro Kanban](https://github.com/users/n1kk4b0y/projects/4), [issues abertas](https://github.com/n1kk4b0y/SmartPlant/issues) e [dívidas técnicas](https://github.com/n1kk4b0y/SmartPlant/blob/main/D%C3%ADvidas%20t%C3%A9cnicas) |
 
 ---
 
@@ -232,21 +253,17 @@ Todos os integrantes poderão colaborar nas atividades de implementação, teste
 
 ## 7. Acompanhamento e Controle do Projeto
 
-O acompanhamento da execução será realizado por meio do GitHub Projects, utilizando um quadro Kanban associado ao repositório SmartPlant.
+A equipe usa o [SmartPlant Project](https://github.com/users/n1kk4b0y/projects/4) para acompanhar as tarefas. Cada issue deve identificar o objetivo, o requisito ou dívida técnica, os critérios de conclusão, a release ou sprint quando aplicável e o responsável quando definido.
 
-As tarefas serão registradas como GitHub Issues, relacionadas aos requisitos funcionais e identificadas conforme a release e a sprint correspondentes.
+| Coluna no GitHub | Uso |
+|---|---|
+| Backlog | Demanda registrada para priorização. |
+| Ready | Critérios definidos e trabalho pronto para começar. |
+| In progress | Desenvolvimento em andamento. |
+| In review | Entrega em conferência. |
+| Done | Critérios da tarefa atendidos e verificados. |
 
-O quadro deverá utilizar os seguintes estados:
-
-- **TO DO:** tarefas planejadas e ainda não iniciadas.
-- **DOING:** tarefas em execução.
-- **DONE:** tarefas concluídas e verificadas.
-
-Cada tarefa deverá possuir uma descrição objetiva, requisito relacionado, release, sprint, responsável quando definido e critérios de conclusão.
-
-O planejamento será atualizado sempre que ocorrerem mudanças relevantes no escopo, nas prioridades ou na distribuição das atividades.
-
-Uma tarefa somente será considerada concluída quando os critérios de aceitação definidos em sua Issue forem atendidos.
+O ciclo de testes está registrado nas issues de [planejamento](https://github.com/n1kk4b0y/SmartPlant/issues/10), [automação](https://github.com/n1kk4b0y/SmartPlant/issues/11), [execução](https://github.com/n1kk4b0y/SmartPlant/issues/12) e [documentação](https://github.com/n1kk4b0y/SmartPlant/issues/13). A conclusão dessas tarefas registra a execução da avaliação. As divergências de produto continuam documentadas no [relatório](https://github.com/n1kk4b0y/SmartPlant/blob/main/tests/RELATORIO.md).
 
 ---
 
@@ -257,3 +274,4 @@ Uma tarefa somente será considerada concluída quando os critérios de aceitaç
 | 1.0 | Elaboração inicial do Plano do Projeto e distribuição das releases e sprints | Equipe SmartPlant |
 | 1.1 | Atualizações de planejamento e acompanhamento das sprints | A definir |
 | 1.2 | Consolidação das entregas e atualização final | Equipe SmartPlant |
+| 1.3 | 16/12/2026. Conferência do MVP, dos testes, dos links e do Kanban | Equipe SmartPlant |
